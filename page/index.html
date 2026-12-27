@@ -1,0 +1,777 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* One dark look in both themes: warm charcoal, with muted Morandi tones (clay, sand, sage, mauve, muted teal) carrying the figures.
+   The dashboard's own color names are reset here, so anything it draws inside the page matches.
+   q1 to q5 run evenly from dark to light; n and p are the two sides of zero and stay apart for color-blind readers. */
+#dash-root{--dash-gutter:0}
+.hm-root{
+  color-scheme:dark;
+  --color-fg:#f4efe8;--color-fg-muted:#aca49b;--color-bg:#161413;--color-panel:#1f1c1b;--color-border-line:#37322f;
+  --cds-text-secondary:#aca49b;--cds-surface-popover:#2e2a28;--cds-border:#4a4440;--cds-shadow-popover:0 14px 40px rgba(0,0,0,.5);
+  --cds-chart-muted:#8f8984;--cds-chart-grid:#322e2b;--cds-chart-axis:#5a534e;
+  --hm-raise:#2b2725;--hm-raise-2:#3a3532;--hm-line:#d8ad8e;--hm-water:#1b2023;--hm-none:#5a534e;
+  --hm-up:#9cc0a0;--hm-down:#e09a8c;--hm-on-line:#161413;
+  --hm-q1:#4d4350;--hm-q2:#7c626c;--hm-q3:#ab847f;--hm-q4:#cfae95;--hm-q5:#efe4d2;
+  --hm-n3:#d8957c;--hm-n2:#a3654f;--hm-n1:#663b30;--hm-p1:#446562;--hm-p2:#6f9694;--hm-p3:#b5d2cd;
+  --hm-edge:max(20px,4cqw);--hm-r:22px;
+  container-type:inline-size;min-width:0;background:var(--color-bg);color:var(--color-fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.hm-root *,.hm-root *::before,.hm-root *::after{box-sizing:border-box}
+.hm-root [hidden]{display:none !important}
+.hm-root :focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.hm-root h1,.hm-root h2,.hm-root h3,.hm-big,.hm-rank{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.hm-in{width:100%;max-width:1440px;margin:0 auto;padding-inline:var(--hm-edge)}
+.hm-band{padding-block:clamp(40px,6cqw,88px) 0}
+.hm-band{scroll-margin-top:32px}
+.hm-mapcard,.hm-railwrap{scroll-margin-top:76px}
+.hm-band:last-child{padding-bottom:clamp(48px,6cqw,96px)}
+
+.hm-title{font-size:clamp(36px,4.4cqw,60px);font-weight:700;line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.hm-h2{font-size:clamp(28px,3cqw,42px);font-weight:700;line-height:1.1;letter-spacing:-.022em;margin:0;text-wrap:balance}
+.hm-h2-sm{font-size:clamp(20px,1.9cqw,25px);font-weight:650;line-height:1.2;letter-spacing:-.014em}
+.hm-h3{font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.hm-lede{margin:0;font-size:18px;line-height:1.5;color:var(--color-fg-muted);max-width:60ch}
+.hm-lede b{font-weight:600;color:var(--color-fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-note{margin:0;color:var(--color-fg-muted);font-size:14px;line-height:1.5;max-width:78ch}
+.hm-note b{font-weight:600;color:var(--color-fg);font-variant-numeric:tabular-nums}
+.hm-headline{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+
+/* the bar that stays */
+.hm-nav{position:sticky;top:0;z-index:6;background:rgba(22,20,19,.84);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.08)}
+.hm-nav .hm-in{display:flex;align-items:center;gap:20px;height:56px}
+.hm-brand{display:inline-flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.hm-brand svg{width:22px;height:22px;fill:var(--color-fg);flex:none}
+.hm-links-row{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.hm-links-row::-webkit-scrollbar{display:none}
+.hm-links-row a{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 13px;border-radius:12px;color:var(--color-fg-muted);font-size:14px;text-decoration:none;white-space:nowrap}
+.hm-links-row a:hover{color:var(--color-fg)}
+.hm-links-row a:focus-visible{outline-offset:-3px}
+
+/* controls */
+.hm-pill,.hm-btn,.hm-tab{font:inherit;font-size:14px;color:var(--color-fg);background:var(--hm-raise);border:0;border-radius:999px;min-height:38px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.hm-pill:hover,.hm-btn:hover,.hm-round:hover{background:var(--hm-raise-2)}
+.hm-pill[aria-pressed="true"]{background:var(--color-fg);color:#161413;font-weight:600}
+.hm-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
+.hm-pills::-webkit-scrollbar{display:none}
+.hm-pills > *{flex:none}
+.hm-btn-main{background:var(--color-fg);color:#161413;font-weight:600}
+.hm-btn-main:hover{background:#ddd5ca}
+.hm-btn-main.hm-busy,.hm-btn-main.hm-busy:hover{background:var(--hm-raise-2);color:var(--color-fg-muted);cursor:default}
+.hm-round{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--hm-raise);color:var(--color-fg);font:inherit;font-size:19px;line-height:1;cursor:pointer}
+.hm-round[aria-disabled="true"],.hm-round[aria-disabled="true"]:hover{background:var(--hm-raise);opacity:.38;cursor:default}
+.hm-round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hm-select,.hm-search{font:inherit;font-size:16px;color:var(--color-fg);background-color:var(--hm-raise);border:0;border-radius:14px;min-height:44px;max-width:100%;padding:0 16px}
+.hm-select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23aca49b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 8 4.5 4.5L14.5 8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:18px;text-overflow:ellipsis}
+.hm-select:hover{background-color:var(--hm-raise-2)}
+.hm-select option,.hm-select optgroup{background:#2b2725;color:#f4efe8}
+.hm-search::placeholder{color:var(--color-fg-muted);opacity:1}
+.hm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hm-linkbtn{font:inherit;font-size:14px;color:var(--color-fg);background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.hm-root a.hm-out{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--hm-raise);color:var(--color-fg);font-size:14px;text-decoration:none}
+.hm-root a.hm-out:hover{background:var(--hm-raise-2)}
+.hm-root a.hm-out::after{content:"";flex:none;width:12px;height:12px;margin-left:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23aca49b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 9.500 9.500 2.500M4 2.500h5.500V8'/%3E%3C/svg%3E") center/contain no-repeat}
+.hm-links{margin:0;display:flex;flex-wrap:wrap;gap:8px;min-height:38px}
+
+/* the first screen: words and the open place on the left, the map on the right */
+.hm-stage{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);grid-template-areas:"intro map" "peek map";grid-template-rows:auto 1fr;gap:28px clamp(24px,3.4cqw,56px);padding-top:clamp(24px,3cqw,44px)}
+.hm-intro{grid-area:intro;display:flex;flex-direction:column;gap:18px}
+.hm-peek{grid-area:peek;align-self:start;background:linear-gradient(180deg,#292523,var(--color-panel));border-radius:var(--hm-r);padding:20px;display:flex;flex-direction:column;gap:16px}
+.hm-peek .hm-select{width:100%;background-color:var(--hm-raise-2)}
+.hm-peek .hm-select:hover{background-color:#46403c}
+.hm-mapcard{grid-area:map;min-width:0;display:flex;flex-direction:column;gap:14px}
+.hm-maphead{display:flex;gap:12px 20px;align-items:flex-start;justify-content:space-between}
+.hm-maphead > div:first-child{min-width:0;display:flex;flex-direction:column;gap:4px}
+.hm-mapframe{position:relative}
+.hm-zoom{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;gap:6px}
+.hm-zoom button{background:rgba(43,39,37,.92);box-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hm-maphead .hm-select{flex:0 1 330px;min-width:0}
+.hm-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.hm-fig{display:flex;flex-direction:column;gap:1px;min-width:0}
+.hm-fig .hm-v{font-size:25px;font-weight:650;letter-spacing:-.02em;text-align:left;line-height:1.2}
+.hm-lab{min-width:0;overflow-wrap:anywhere}
+.hm-fig .hm-lab,.hm-hero .hm-lab{font-size:14px;color:var(--color-fg-muted)}
+
+/* the map */
+.hm-map{position:relative;min-height:240px}
+.hm-map.dash-skeleton{aspect-ratio:1.38;max-height:680px}
+.hm-map-box,.hm-chart-box{position:relative}
+.hm-map-box::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 20px 8px var(--color-bg)}
+.hm-svg{display:block;max-width:100%;touch-action:pan-x pan-y;cursor:grab}
+.hm-svg:active{cursor:grabbing}
+.hm-zip{stroke:var(--color-bg);stroke-width:.9;vector-effect:non-scaling-stroke;fill-rule:evenodd;cursor:pointer}
+.hm-water{fill:var(--hm-water);fill-rule:evenodd;pointer-events:none}
+.hm-county{fill:none;stroke:var(--color-fg);stroke-opacity:.75;stroke-width:1.2;stroke-dasharray:10 3 2 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-city{fill:none;stroke:var(--color-fg);stroke-opacity:.5;stroke-width:.9;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-road-case{fill:none;stroke:#161413;stroke-opacity:.62;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-road{fill:none;stroke:#f4efe8;stroke-opacity:.5;stroke-width:1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-hover{fill:none;stroke:#fff;stroke-width:1.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-picked-ring{fill:none;stroke:#161413;stroke-width:6.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-picked{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-hatch-bg{fill:#24201e}
+.hm-hatch-line{stroke:var(--hm-none);stroke-width:1.6}
+.hm-labels{pointer-events:none}
+.hm-labels text{fill:#fff;paint-order:stroke;stroke:#161413;stroke-opacity:.82;stroke-width:3.2px;stroke-linejoin:round}
+.hm-lab-city{font-size:12px}
+.hm-lab-main{font-size:15px;font-weight:650}
+.hm-lab-road{font-size:11px;font-weight:600;fill-opacity:.86}
+.hm-lab-zip{font-size:11px;font-variant-numeric:tabular-nums}
+.hm-msg{position:relative;z-index:1;margin:0;padding:12px 0;color:var(--color-fg-muted);font-size:14px}
+
+.hm-legend{display:flex;gap:3px;font-size:13px;color:var(--color-fg-muted);min-height:32px;font-variant-numeric:tabular-nums}
+.hm-key{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;line-height:1.3}
+.hm-swatch{display:block;height:8px;border-radius:2px}
+.hm-key:first-child .hm-swatch{border-radius:4px 2px 2px 4px}
+.hm-swatch-none{background:repeating-linear-gradient(45deg,#24201e 0 3px,var(--hm-none) 3px 4.6px)}
+
+/* tooltips */
+.hm-tip{position:absolute;z-index:3;pointer-events:none;min-width:150px;max-width:270px;padding:12px 14px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:14px;box-shadow:var(--cds-shadow-popover);font-size:13px;color:var(--color-fg-muted);line-height:1.4}
+.hm-tip-title{color:var(--color-fg);font-weight:600}
+.hm-tip-value{color:var(--color-fg);font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.hm-tip-list{margin-top:8px;padding-top:8px;border-top:1px solid var(--cds-border);display:flex;flex-direction:column;gap:2px}
+.hm-tip-list > div,.hm-tip-line{display:flex;gap:7px;align-items:baseline}
+.hm-tip-line{margin-top:3px}
+.hm-tip b{color:var(--color-fg);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-linekey{display:inline-block;width:12px;height:3px;border-radius:2px;align-self:center;flex:0 0 auto}
+
+/* which figures are in use, and the button that asks for newer ones */
+.hm-update{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px;padding-block:16px;border-block:1px solid var(--color-border-line)}
+.hm-update-text{flex:1 1 18em;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hm-update .hm-note{max-width:none}
+
+/* rankings */
+.hm-rails{display:flex;flex-direction:column;gap:clamp(28px,3.4cqw,44px)}
+.hm-railwrap{min-width:0;display:flex;flex-direction:column;gap:14px}
+.hm-railhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hm-arrows{display:flex;gap:8px;flex:none}
+.hm-rail{list-style:none;margin:0 calc(-1*var(--hm-bleed));padding:8px var(--hm-bleed) 12px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--hm-bleed);scrollbar-width:none;min-height:228px}
+.hm-rail::-webkit-scrollbar{display:none}
+.hm-rails{--hm-bleed:max(var(--hm-edge),calc((100cqw - 1440px)/2 + var(--hm-edge)))}
+/* each ranking keeps one tint of its own */
+#rank-income{--hm-tint:#cf9a86}
+#rank-growth{--hm-tint:#a3b59a}
+#rank-reach{--hm-tint:#cfb684}
+#rank-tech{--hm-tint:#b8aa9c}
+#rank-tax{--hm-tint:#b79dab}
+.hm-rail > li{flex:none;scroll-snap-align:start}
+.hm-tile{position:relative;display:flex;align-items:flex-end;font:inherit;color:var(--color-fg);background:none;border:0;padding:0;cursor:pointer;text-align:left;border-radius:18px}
+.hm-rank{font-size:148px;font-weight:800;line-height:.74;letter-spacing:-.09em;color:var(--color-bg);-webkit-text-stroke:2.5px #6b625c;margin-right:-12px;padding-bottom:4px;font-variant-numeric:tabular-nums;user-select:none}
+.hm-poster{position:relative;width:168px;height:208px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 85% at 70% 14%,color-mix(in oklab,var(--hm-tint) 34%,#1f1c1b) 0,color-mix(in oklab,var(--hm-tint) 13%,#1f1c1b) 52%,#1f1c1b 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.hm-poster svg{position:absolute;left:14px;right:14px;top:14px;width:140px;height:104px;overflow:visible}
+.hm-poster path{fill:var(--hm-tint);fill-rule:evenodd;stroke:#161413;stroke-opacity:.4;stroke-width:1;stroke-linejoin:round}
+.hm-poster-zip{font-size:14px;color:#d9d2c9;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-poster-value{font-size:25px;font-weight:700;letter-spacing:-.025em;line-height:1.2;font-variant-numeric:tabular-nums}
+.hm-tile:hover .hm-poster path,.hm-tile[aria-pressed="true"] .hm-poster path{fill:#fff}
+.hm-tile[aria-pressed="true"] .hm-poster{box-shadow:inset 0 0 0 3px var(--color-fg)}
+@media (prefers-reduced-motion:no-preference){
+  .hm-poster{transition:transform .22s ease-out}
+  .hm-tile:hover .hm-poster{transform:scale(1.045)}
+  .hm-pill,.hm-btn,.hm-round,.hm-poster path{transition:background-color .15s,color .15s,fill .15s}
+}
+
+/* the open place, in full */
+.hm-tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.hm-card{background:var(--color-panel);border-radius:var(--hm-r);padding:clamp(18px,2cqw,28px);min-width:0;display:flex;flex-direction:column;gap:18px}
+.hm-w8{grid-column:span 8}.hm-w6{grid-column:span 6}.hm-w4{grid-column:span 4}.hm-w12{grid-column:span 12}
+.hm-placehead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.hm-placehead > div:first-child{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 20em}
+.hm-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hm-sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hm-src{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--color-fg-muted);margin-top:2px}
+.hm-hero{display:flex;flex-direction:column;gap:2px}
+.hm-hero-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.hm-big{font-size:clamp(38px,4.2cqw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.08;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-vs{font-size:14px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.hm-chips{display:inline-flex;flex-wrap:wrap;gap:8px}
+.hm-chip{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--color-fg-muted);background:var(--hm-raise);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.hm-chip b{font-weight:650;font-variant-numeric:tabular-nums;color:var(--color-fg)}
+.hm-chip .hm-up b,.hm-chip .hm-up{color:var(--hm-up)}
+.hm-chip .hm-down b,.hm-chip .hm-down{color:var(--hm-down)}
+.hm-stats{display:flex;flex-direction:column}
+#profile-homes .hm-stats{flex:1}
+#profile-homes .hm-stat{flex:1;align-content:center}
+.hm-stats-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.hm-stat,.hm-stat-head{display:grid;grid-template-columns:minmax(0,1fr) 92px 82px;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--color-border-line)}
+.hm-root:not(.hm-has-zip) .hm-stat{grid-template-columns:minmax(0,1fr) 105px}
+.hm-root:not(.hm-has-zip) .hm-cmp{display:none}
+.hm-stat-head{border-top:0;padding:0 0 6px;font-size:14px;color:var(--color-fg-muted)}
+.hm-stat-head span{text-align:right}
+.hm-v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-c{color:var(--color-fg-muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-muted{color:var(--color-fg-muted)}
+.hm-tabs{display:inline-flex;background:var(--hm-raise);border-radius:999px;padding:3px;align-self:flex-start}
+.hm-tab{background:none;min-height:34px;padding:0 14px;color:var(--color-fg-muted)}
+.hm-tab:hover{color:var(--color-fg)}
+.hm-tab[aria-pressed="true"]{background:#4a4440;color:var(--color-fg);font-weight:600}
+.hm-charthead{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-end}
+.hm-keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--color-fg-muted);min-height:21px}
+.hm-keys > span{display:inline-flex;align-items:center;gap:8px}
+.hm-keys i{width:14px;height:3px;border-radius:2px;background:var(--hm-line)}
+.hm-keys i.hm-key-ctx{background:var(--cds-chart-muted)}
+
+.hm-bars{display:flex;flex-direction:column;gap:9px}
+.hm-bar-row{display:grid;grid-template-columns:7.8em minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:14px}
+.hm-track{position:relative;display:block;height:14px;border-radius:0 5px 5px 0;background:rgba(255,255,255,.06)}
+.hm-fill{position:absolute;top:0;bottom:0;left:0;min-width:1px;border-radius:0 5px 5px 0}
+.hm-tick{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--color-fg)}
+.hm-occ-head,.hm-occ-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(32px,1fr) 3.4em 5em;gap:12px;align-items:center}
+.hm-occ-head{font-size:14px;color:var(--color-fg-muted);align-items:end}
+.hm-occ-head span:nth-child(n+2){text-align:right;white-space:nowrap}
+.hm-occ-head span:nth-child(2){grid-column:2 / 4}
+.hm-occ{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;min-height:1.5em;line-height:1.35}
+.hm-occ.dash-skeleton{min-height:260px}
+.hm-occ-name{min-width:0;overflow-wrap:anywhere}
+.hm-more{display:none}
+.hm-occ-open .hm-more{display:grid}
+.hm-empty{color:var(--color-fg-muted);font-size:14px}
+
+/* charts */
+.hm-trend{min-height:300px}
+.hm-chart{display:block;max-width:100%;overflow:visible}
+.hm-gridline{stroke:var(--cds-chart-grid);stroke-width:1}
+.hm-axis{stroke:var(--cds-chart-axis);stroke-width:1}
+.hm-tick-label{font-size:13px;fill:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.hm-line{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.hm-line-ctx{stroke-width:1.7}
+.hm-area{stroke:none;pointer-events:none}
+.hm-wash-1{stop-color:var(--hm-line);stop-opacity:.24}
+.hm-wash-2{stop-color:var(--hm-line);stop-opacity:0}
+.hm-end{stroke:var(--color-panel);stroke-width:2}
+.hm-tag text{font-size:13px;font-weight:650;fill:var(--hm-on-line);font-variant-numeric:tabular-nums}
+.hm-cross{stroke:#8a817a;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.hm-hit{fill:transparent;cursor:crosshair;touch-action:pan-y}
+.hm-scatter{min-height:240px}
+.hm-scatter.dash-skeleton{aspect-ratio:5/3;max-height:400px}
+.hm-dot{fill-opacity:.78;stroke:var(--color-panel);stroke-width:1.5}
+.hm-dot-picked{fill:#fff !important;fill-opacity:1;stroke:var(--hm-line);stroke-width:3}
+.hm-ring{fill:none;stroke:var(--color-fg);stroke-width:1.5;pointer-events:none}
+.hm-dot-label{font-size:14px;font-weight:650;fill:var(--color-fg);paint-order:stroke;stroke:var(--color-panel);stroke-width:4px;pointer-events:none}
+.hm-axis-title{font-size:14px;color:var(--color-fg-muted)}
+.hm-axis-x{text-align:right}
+
+/* tables */
+.hm-tabletools{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.hm-tabletools > div{display:flex;flex-direction:column;gap:10px;flex:1 1 24em;min-width:0}
+.hm-tabletools > .hm-findbox{flex:0 1 320px;gap:6px}
+.hm-search{width:100%}
+.hm-tablewrap{overflow:auto;max-height:640px;border-radius:var(--hm-r);background:var(--color-panel)}
+.hm-card .hm-tablewrap{max-height:none;border-radius:0;margin-inline:-6px}
+.hm-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.hm-table th,.hm-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--color-border-line);vertical-align:middle}
+.hm-card .hm-table th,.hm-card .hm-table td{padding:10px 6px}
+.hm-table th{position:sticky;top:0;z-index:1;background:var(--color-panel);font-weight:500;color:var(--color-fg-muted);vertical-align:bottom;line-height:1.3}
+#zip-table .hm-table th{background:var(--hm-raise)}
+.hm-table th.hm-num,.hm-table td.hm-num{text-align:right}
+.hm-table th.hm-num{white-space:normal}
+#zip-table .hm-table th.hm-num{min-width:7.4em}
+#zip-table .hm-table th[data-field="top_occupation"]{white-space:nowrap}
+.hm-table tbody tr:last-child td{border-bottom:0}
+.hm-table tbody.dash-skeleton td{height:560px}
+.hm-taxcard .hm-table th:first-child,.hm-taxcard .hm-table td:first-child{min-width:10.5em}
+.hm-table tbody tr:hover td{background:rgba(255,255,255,.035)}
+.hm-sort{font:inherit;color:inherit;background:none;border:0;padding:4px 1.1em 4px 0;position:relative;cursor:pointer;text-align:inherit}
+.hm-table th.hm-num .hm-sort{padding-right:0}
+.hm-table th.hm-num .hm-sort::after{right:-1.1em}
+#zip-table .hm-table th[data-fmt="spark"]{padding-bottom:15px}
+.hm-sort:hover{color:var(--color-fg)}
+.hm-sort::after{content:"";position:absolute;right:0;bottom:.55em;line-height:1}
+th[aria-sort="ascending"] .hm-sort::after{content:"\25B2";font-size:.7em}
+th[aria-sort="descending"] .hm-sort::after{content:"\25BC";font-size:.7em}
+th[aria-sort="ascending"] .hm-sort,th[aria-sort="descending"] .hm-sort{color:var(--color-fg);font-weight:600}
+.hm-zipbtn{font:inherit;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-fg);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#6b625c;text-underline-offset:4px;scroll-margin-top:100px}
+.hm-zipbtn:hover{text-decoration-color:currentColor}
+.hm-county-row td{font-weight:600;background:rgba(255,255,255,.04)}
+.hm-picked-row td{background:rgba(216,173,142,.17) !important}
+.hm-spark{display:block;margin-left:auto;overflow:visible}
+.hm-spark path{fill:none;stroke:var(--hm-line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.hm-td-up{color:var(--hm-up)}
+.hm-td-down{color:var(--hm-down)}
+
+/* notes */
+.hm-faqs{border-top:1px solid var(--color-border-line)}
+.hm-faq{border-bottom:1px solid var(--color-border-line)}
+.hm-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 4px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.hm-faq summary::-webkit-details-marker{display:none}
+.hm-faq summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg);opacity:.7}
+.hm-faq[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.hm-faq p{margin:0;padding:0 4px 22px;color:var(--color-fg-muted);max-width:82ch}
+
+@container (min-width: 981px){
+  .hm-taxcard .hm-tablewrap{max-height:500px}
+}
+/* narrower: one column, the open place right after the map */
+@container (max-width: 1180px){
+  .hm-w8,.hm-w4{grid-column:span 12}
+}
+@container (max-width: 980px){
+  .hm-stage{display:flex;flex-direction:column;gap:24px}
+  .hm-lede{max-width:none}
+  .hm-peek{align-self:stretch}
+  .hm-figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hm-w6{grid-column:span 12}
+}
+@container (max-width: 640px){
+  .hm-nav .hm-in{gap:8px}
+  .hm-brand span{display:none}
+  .hm-links-row{margin-left:0;padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .hm-figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hm-stats-2{display:flex;flex-direction:column}
+  .hm-second{display:none}
+  .hm-legend{min-height:50px}
+  .hm-rank{font-size:116px}
+  .hm-poster{width:146px;height:186px}
+  .hm-poster svg{width:118px;height:88px}
+  .hm-rail{min-height:206px}
+  .hm-arrows{display:none}
+  .hm-zoom{position:static;justify-content:flex-end;margin-top:8px}
+  .hm-trend{min-height:240px}
+  .hm-maphead{flex-direction:column}
+  .hm-maphead .hm-select{flex:none;width:100%}
+  .hm-occ.dash-skeleton{min-height:21.75em}
+  .hm-occ-head,.hm-occ-row{gap:8px}
+  .hm-tabletools > .hm-findbox{flex:1 1 100%}
+}
+@container (max-width: 400px){
+  .hm-links-row a{padding:0 8px}
+}
+@container (max-width: 380px){
+  .hm-occ-head,.hm-occ-row{grid-template-columns:minmax(0,1fr) 36px 3.4em 5em}
+  .hm-occ-head span:nth-child(2){white-space:normal}
+}
+@container (max-width: 340px){
+  .hm-occ-head,.hm-occ-row{grid-template-columns:minmax(0,1fr) 3.4em 5em}
+  .hm-occ-row .hm-track{display:none}
+  .hm-occ-head span:nth-child(2){grid-column:2}
+  .hm-stat,.hm-stat-head{grid-template-columns:minmax(0,1fr) 72px 72px;gap:6px}
+  .hm-stat{font-size:14px}
+}
+/* On paper: dark ink on white, and nothing that only works by pressing it. */
+@media print{
+  .hm-root{color-scheme:light;--color-fg:#111;--color-fg-muted:#555;--color-bg:#fff;--color-panel:#fff;--color-border-line:#ccc;--cds-chart-grid:#ddd;--cds-chart-axis:#999;--cds-chart-muted:#888;
+    --hm-raise:#f5f1ec;--hm-raise-2:#ebe5de;--hm-line:#a3654f;--hm-water:#e8ebec;--hm-none:#bbb;--hm-up:#3f6b48;--hm-down:#9a4334;--hm-on-line:#fff;
+    --hm-q1:#efe3d6;--hm-q2:#dcc0aa;--hm-q3:#bd9384;--hm-q4:#8f6a69;--hm-q5:#5e4a54;--hm-n1:#ecd3c8;--hm-n2:#d0a08e;--hm-n3:#a3654f;--hm-p1:#d6e2df;--hm-p2:#97b3ae;--hm-p3:#4f7871}
+  .hm-nav{position:static;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hm-nav .hm-links-row,.hm-zoom,.hm-picker,.hm-maphead .hm-select,.hm-peek .hm-select,.hm-tabs,.hm-update-btn,.hm-update-state,.hm-findbox,.hm-arrows,.hm-linkbtn,.hm-rails,.hm-rails-head,.hm-btn,.hm-links,.hm-tabletools > .hm-findbox{display:none}
+  .hm-tablewrap,.hm-taxcard .hm-tablewrap{max-height:none;overflow:visible}
+  .hm-table{font-size:11px}
+  .hm-table th,.hm-table td,.hm-card .hm-table th,.hm-card .hm-table td{padding:5px 6px}
+  #zip-table .hm-table th.hm-num{min-width:0}
+  .hm-table th{position:static}
+  .hm-sort{display:contents}
+  .hm-sort::after,.hm-table th.hm-num .hm-sort::after{position:static;margin-left:3px}
+  .hm-table tr,.hm-trend,#profile-homes{break-inside:avoid}
+  .hm-swatch,.hm-fill,.hm-tick,.hm-keys i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hm-faq::details-content{content-visibility:visible;block-size:auto}
+  .hm-peek,.hm-card{background:#fff;border:1px solid #ccc}
+  .hm-map-box::after{display:none}
+  .hm-hatch-bg{fill:#fff}
+  .hm-labels text{fill:#111;stroke:#fff}
+  .hm-road-case{stroke:#fff}
+  .hm-road{stroke:#333}
+  .hm-picked,.hm-hover{stroke:#111}
+  .hm-picked-ring{stroke:#fff}
+}
+</style>
+
+<div class="hm-root" id="houston-map">
+
+  <nav class="hm-nav" aria-label="Sections">
+    <div class="hm-in">
+      <span class="hm-brand"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 12h4v9H1zM6.3 7h4v14h-4zM11.6 1h4v20h-4zM17 9.500h4V21h-4z"/></svg><span>Houston glance</span></span>
+      <div class="hm-links-row">
+        <a href="#map-card">Map</a>
+        <a href="#rankings">Rankings</a>
+        <a href="#zip-profile">Profile</a>
+        <a href="#compare">Compare</a>
+        <a href="#zip-table">All ZIP codes</a>
+        <a href="#about">Method</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hm-in">
+  <div class="hm-stage">
+
+    <header class="hm-intro" id="intro">
+      <h1 class="hm-title" id="page-title">Houston property and income at a glance</h1>
+      <p class="hm-lede" id="takeaway">Across the <b data-draw="sum" data-source="summary" data-field="zip_count" data-row="0" data-fmt="int">—</b> ZIP codes that lie at least partly in Harris County, median household income runs from <b data-draw="sum" data-source="summary" data-field="income_low" data-row="0" data-fmt="usdK">—</b> in <b data-draw="sum" data-source="summary" data-field="income_low_zip" data-row="0">—</b> to <b data-draw="sum" data-source="summary" data-field="income_high" data-row="0" data-fmt="usdK">—</b> in <b data-draw="sum" data-source="summary" data-field="income_high_zip" data-row="0">—</b>.</p>
+      <p class="hm-note" id="load-note" data-fail="summary" hidden>Part of this page's data did not load, so the summary above, the map, the rankings, the profile figures, the scatter chart and the ZIP table are empty for now. A dash marks a figure that did not arrive.</p>
+      <p class="hm-note" id="scope-note">Every figure here describes an area, never a person or a single property: no owner is named and no one is matched to a LinkedIn profile.</p>
+    </header>
+
+    <section class="hm-mapcard" id="map-card" data-embeddable data-source="zips zip_shapes basemap places census occupations zillow hcad">
+      <div class="hm-maphead">
+        <div>
+          <h2 class="hm-h2-sm hm-h3" id="map-title"><span data-draw="metricname">—</span></h2>
+          <p class="hm-note"><span data-from="census">Census Bureau American Community Survey, <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span></span><span data-from="occupations" hidden>Census Bureau American Community Survey, <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span>. Share of employed residents aged 16 and over</span><span data-from="zillow" hidden>Zillow Home Value Index, all home types, middle price tier</span><span data-from="zori" hidden>Zillow Observed Rent Index, all rental homes</span><span data-from="value_to_income" hidden>Zillow home value divided by Census median household income</span><span data-from="hcad" hidden>Harris Central Appraisal District roll, single-family homes</span><span data-from="median_tax_bill_est" hidden>Estimated from the appraisal roll and the rates in the appraisal district's file, single-family homes</span><span data-from="effective_tax_rate_pct" hidden>Estimated tax bills as a share of market value, single-family homes</span><span data-from="tax_pct_of_income" hidden>Median single-family tax bill divided by the median income of all households, renters included</span></p>
+        </div>
+        <label class="hm-sr" for="hm-metric">Color the map by any measure</label>
+        <select id="hm-metric" class="hm-select" data-role="metric">
+        <optgroup label="Income (Census)">
+          <option value="median_income" selected>Median household income</option>
+          <option value="pct_200k_plus">Households earning $200K or more</option>
+          <option value="pct_100k_plus">Households earning $100K or more</option>
+          <option value="pct_lt25k">Households earning under $25K</option>
+        </optgroup>
+        <optgroup label="Home values and rent (Zillow)">
+          <option value="zhvi">Typical home value</option>
+          <option value="zhvi_yoy_pct">Home value change over 1 year</option>
+          <option value="zhvi_5y_pct">Home value change over 5 years</option>
+          <option value="zori">Typical monthly rent</option>
+          <option value="value_to_income">Home value as a multiple of income</option>
+        </optgroup>
+        <optgroup label="Property tax (appraisal roll)">
+          <option value="median_tax_bill_est">Median property tax bill (estimate)</option>
+          <option value="effective_tax_rate_pct">Effective property tax rate</option>
+          <option value="tax_pct_of_income">Tax bill as a share of household income</option>
+          <option value="median_market_value">Median market value</option>
+          <option value="homestead_pct">Homes with a homestead exemption</option>
+        </optgroup>
+        <optgroup label="Jobs: share of workers in">
+          <option value="occ_management">Management</option>
+          <option value="occ_business_finance">Business and financial operations</option>
+          <option value="occ_computer_math">Computer and mathematical</option>
+          <option value="occ_architecture_engineering">Architecture and engineering</option>
+          <option value="occ_science">Life, physical and social science</option>
+          <option value="occ_community_social">Community and social service</option>
+          <option value="occ_legal">Legal</option>
+          <option value="occ_education">Educational instruction and library</option>
+          <option value="occ_arts_media">Arts, design, entertainment, sports and media</option>
+          <option value="occ_health_practitioners">Health practitioners</option>
+          <option value="occ_health_technicians">Health technologists and technicians</option>
+          <option value="occ_healthcare_support">Healthcare support</option>
+          <option value="occ_protective_service">Protective service</option>
+          <option value="occ_food_service">Food preparation and serving</option>
+          <option value="occ_cleaning_maintenance">Building and grounds cleaning and maintenance</option>
+          <option value="occ_personal_care">Personal care and service</option>
+          <option value="occ_sales">Sales and related</option>
+          <option value="occ_office_admin">Office and administrative support</option>
+          <option value="occ_farming">Farming, fishing and forestry</option>
+          <option value="occ_construction">Construction and extraction</option>
+          <option value="occ_installation_repair">Installation, maintenance and repair</option>
+          <option value="occ_production">Production</option>
+          <option value="occ_transportation">Transportation</option>
+          <option value="occ_material_moving">Material moving</option>
+        </optgroup>
+        </select>
+      </div>
+      <div class="hm-picker" id="controls">
+        <div class="hm-pills" role="group" aria-label="Color the map by">
+          <button type="button" class="hm-pill" data-pick="median_income" aria-pressed="true">Income</button>
+          <button type="button" class="hm-pill" data-pick="zhvi" aria-pressed="false">Home value</button>
+          <button type="button" class="hm-pill" data-pick="zhvi_yoy_pct" aria-pressed="false">1-year change</button>
+          <button type="button" class="hm-pill" data-pick="zori" aria-pressed="false">Rent</button>
+          <button type="button" class="hm-pill" data-pick="median_tax_bill_est" aria-pressed="false">Tax bill</button>
+          <button type="button" class="hm-pill" data-pick="occ_computer_math" aria-pressed="false">Tech jobs</button>
+          <button type="button" class="hm-pill" data-pick="occ_health_practitioners" aria-pressed="false">Health jobs</button>
+        </div>
+      </div>
+      <div class="hm-mapframe">
+        <div class="hm-map dash-skeleton" data-draw="map"></div>
+        <div class="hm-zoom" role="group" aria-label="Map zoom">
+          <button type="button" class="hm-round" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" class="hm-round" data-zoom="out" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="hm-btn" data-zoom="reset">Reset</button>
+        </div>
+      </div>
+      <div class="hm-legend dash-skeleton" id="map-legend" data-draw="legend">—</div>
+      <p class="hm-note" data-fail="basemap" hidden>The highways, water and outlines did not load.</p>
+      <p class="hm-note" data-fail="places" hidden>The place names did not load.</p>
+      <p class="hm-note">Select a ZIP code to open it. Drag to move the map, and zoom with the buttons, a pinch, or Ctrl and the scroll wheel. The dash-and-dot line is the Harris County line, the dashed line a simplified outline of the City of Houston. Hatched ZIP codes have no figure for this measure.</p>
+    </section>
+
+    <section class="hm-peek" id="zip-peek">
+      <label class="hm-sr" for="hm-zip">Open a ZIP code</label>
+      <select id="hm-zip" class="hm-select" data-draw="zipselect" data-source="zips"></select>
+      <div class="hm-figs">
+        <div class="hm-fig"><span class="hm-lab">Median income</span><b class="hm-v dash-skeleton" data-draw="val" data-m="median_income">—</b></div>
+        <div class="hm-fig"><span class="hm-lab">Home value</span><b class="hm-v dash-skeleton" data-draw="val" data-m="zhvi">—</b></div>
+        <div class="hm-fig"><span class="hm-lab">Tax bill (estimate)</span><b class="hm-v dash-skeleton" data-draw="val" data-m="median_tax_bill_est">—</b></div>
+        <div class="hm-fig"><span class="hm-lab">Monthly rent</span><b class="hm-v dash-skeleton" data-draw="val" data-m="zori">—</b></div>
+      </div>
+      <p class="hm-note">Largest job group: <b data-draw="topjob" data-source="zips">—</b></p>
+      <button type="button" class="hm-btn hm-btn-main" data-go="zip-profile">Open the full profile</button>
+    </section>
+
+  </div>
+
+  <section class="hm-update" id="data-update">
+    <div class="hm-update-text">
+      <p class="hm-note" id="data-releases">Figures in use: Zillow through <span data-draw="sum" data-source="zillow" data-where="zip=Harris County" data-field="zhvi_month" data-fmt="month">—</span>, Census <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span>, and the <span data-draw="sum" data-source="hcad" data-where="zip=Harris County" data-field="tax_year">—</span> appraisal roll as published on <span data-draw="sum" data-source="releases" data-where="source=hcad" data-field="published" data-fmt="day">—</span>.</p>
+      <p class="hm-note" data-fail="releases" hidden>The release dates did not load, so a dash stands where a source's years or date should be.</p>
+      <div class="hm-update-state" role="status" hidden>
+        <p class="hm-note" data-update-state="never" hidden>Update data asks Zillow, the Census and the appraisal district for anything newer.<span data-hosted> Only this page's owner can start it.</span></p>
+        <p class="hm-note" data-update-state="starting" hidden>Starting the update…</p>
+        <p class="hm-note" data-update-state="started" hidden>The update has been asked for and should begin within a few minutes. You can keep using the page.</p>
+        <p class="hm-note" data-update-state="silent" hidden>The last press got no answer, so no update is known to have run. <span data-can-update>You can try again.</span></p>
+        <p class="hm-note" data-update-state="running" hidden>Updating since <span data-draw="updated" data-field="started_at">—</span>. New figures appear here by themselves. You can keep using the page.</p>
+        <p class="hm-note" data-update-state="new" hidden>Updated <span data-draw="updated" data-field="finished_at">—</span> with newer figures from <span data-draw="updated" data-field="new">—</span>.</p>
+        <p class="hm-note" data-update-state="current" hidden>Checked <span data-draw="updated" data-field="finished_at">—</span>. Zillow, the Census and the appraisal district have published nothing newer.</p>
+        <p class="hm-note" data-update-state="waiting" hidden>Checked <span data-draw="updated" data-field="finished_at">—</span>. The <span data-draw="updated" data-field="waiting">—</span> appraisal roll is out, but its tax rates are not set yet, so the earlier roll stays. Nothing else is newer.</p>
+        <p class="hm-note" data-update-state="partial" hidden>Checked <span data-draw="updated" data-field="finished_at">—</span>. No newer figures were put in use. Kept the earlier figures for <span data-draw="updated" data-field="failed">—</span>, which could not be updated.<span data-local hidden> The window where server.py runs says why.</span></p>
+        <p class="hm-note" data-update-state="mixed" hidden>Updated <span data-draw="updated" data-field="finished_at">—</span> with newer figures from <span data-draw="updated" data-field="new">—</span>. Kept the earlier figures for <span data-draw="updated" data-field="failed">—</span>, which could not be updated.<span data-local hidden> The window where server.py runs says why.</span></p>
+        <p class="hm-note" data-update-state="none" hidden>Checked <span data-draw="updated" data-field="finished_at">—</span>, but none of the sources could be updated, so the figures are the earlier ones. <span data-local hidden>The window where server.py runs says why. </span><span data-can-update>You can try again.</span></p>
+        <p class="hm-note" data-update-state="failed" hidden>The last update stopped before it finished. <span data-local hidden>The window where server.py runs says why. </span><span data-can-update>You can try again.</span></p>
+        <p class="hm-note" data-update-error="owner" hidden>The update did not start. Only this page's owner can start it, and their account must still have its update task.</p>
+        <p class="hm-note" data-update-error="connect" hidden>The update did not start. Only this page's owner can start it, and Claude Code Remote must be connected in their Claude settings, under Connectors.</p>
+        <p class="hm-note" data-update-error="refused" hidden>The update did not start because this page was not allowed to use Claude Code Remote.</p>
+        <p class="hm-note" data-update-error="unclear" hidden>There was no clear answer, so the update may or may not have started. Wait a few minutes before you press again.</p>
+        <p class="hm-note" data-update-error="other" hidden>The update did not start. <span data-can-update>You can try again.</span></p>
+      </div>
+    </div>
+    <button type="button" class="hm-btn hm-btn-main hm-update-btn" data-update hidden>Update data</button>
+  </section>
+
+  <section class="hm-band hm-rails" id="rankings">
+    <div class="hm-headline hm-rails-head" style="margin-bottom:0">
+      <h2 class="hm-h2" id="rankings-title">Top ten ZIP codes</h2>
+      <p class="hm-note">Select a card to open that ZIP code. Places with fewer than <span data-draw="floor">—</span> households are left out here, because survey figures for so few homes swing widely.</p>
+    </div>
+    <div class="hm-railwrap" id="rank-income" data-embeddable>
+      <div class="hm-railhead">
+        <h3 class="hm-h3">Highest household income</h3>
+        <div class="hm-arrows">
+          <button type="button" class="hm-round" data-slide="-1" aria-label="Scroll back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button type="button" class="hm-round" data-slide="1" aria-label="Scroll on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ol class="hm-rail dash-skeleton" data-draw="rail" data-m="median_income" data-dir="-1" data-source="zips zip_shapes"></ol>
+    </div>
+    <div class="hm-railwrap" id="rank-growth" data-embeddable>
+      <div class="hm-railhead">
+        <h3 class="hm-h3">Strongest home value change in a year</h3>
+        <div class="hm-arrows">
+          <button type="button" class="hm-round" data-slide="-1" aria-label="Scroll back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button type="button" class="hm-round" data-slide="1" aria-label="Scroll on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ol class="hm-rail dash-skeleton" data-draw="rail" data-m="zhvi_yoy_pct" data-dir="-1" data-source="zips zip_shapes"></ol>
+    </div>
+    <div class="hm-railwrap" id="rank-reach" data-embeddable>
+      <div class="hm-railhead">
+        <h3 class="hm-h3">Lowest home value for the income</h3>
+        <div class="hm-arrows">
+          <button type="button" class="hm-round" data-slide="-1" aria-label="Scroll back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button type="button" class="hm-round" data-slide="1" aria-label="Scroll on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ol class="hm-rail dash-skeleton" data-draw="rail" data-m="value_to_income" data-dir="1" data-source="zips zip_shapes"></ol>
+    </div>
+    <div class="hm-railwrap" id="rank-tech" data-embeddable>
+      <div class="hm-railhead">
+        <h3 class="hm-h3">Largest share of computer and math workers</h3>
+        <div class="hm-arrows">
+          <button type="button" class="hm-round" data-slide="-1" aria-label="Scroll back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button type="button" class="hm-round" data-slide="1" aria-label="Scroll on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ol class="hm-rail dash-skeleton" data-draw="rail" data-m="occ_computer_math" data-dir="-1" data-source="zips zip_shapes"></ol>
+    </div>
+    <div class="hm-railwrap" id="rank-tax" data-embeddable>
+      <div class="hm-railhead">
+        <h3 class="hm-h3">Highest property tax bill (estimate)</h3>
+        <div class="hm-arrows">
+          <button type="button" class="hm-round" data-slide="-1" aria-label="Scroll back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button type="button" class="hm-round" data-slide="1" aria-label="Scroll on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ol class="hm-rail dash-skeleton" data-draw="rail" data-m="median_tax_bill_est" data-dir="-1" data-source="zips zip_shapes"></ol>
+    </div>
+  </section>
+
+  <section class="hm-band" id="zip-profile" data-embeddable>
+    <div class="hm-placehead">
+      <div>
+        <h2 class="hm-h2" id="profile-title" tabindex="-1"><span data-draw="zipname">—</span></h2>
+        <p class="hm-note" data-when="county">County-wide figures. Select a ZIP code on the map, in a ranking or in the table to set it beside the county.</p>
+        <p class="hm-note" data-when="zip" hidden>This ZIP code's figures, with Harris County beside them.</p>
+        <p class="hm-note" data-fail="zips" hidden>These figures could not load. A dash below is a figure that did not arrive.</p>
+      </div>
+      <div class="hm-actions">
+        <div class="hm-links" id="profile-links" data-draw="links"></div>
+        <button type="button" class="hm-btn" data-clear data-when="zip" hidden>Back to the county</button>
+      </div>
+    </div>
+
+    <div class="hm-tiles">
+
+      <div class="hm-card hm-w8" id="profile-value">
+        <div class="hm-charthead">
+          <div class="hm-hero"><span class="hm-lab">Typical home value</span><div class="hm-hero-row"><b class="hm-big dash-skeleton" data-draw="val" data-m="zhvi">—</b><span class="hm-chips"><span class="hm-chip"><span data-draw="chip" data-m="zhvi_yoy_pct">—</span> 1 year</span><span class="hm-chip"><span data-draw="chip" data-m="zhvi_5y_pct">—</span> 5 years</span></span></div><span class="hm-vs hm-cmp">Harris County <span data-draw="val" data-m="zhvi" data-scope="county">—</span></span></div>
+          <div class="hm-tabs" role="group" aria-label="Period shown">
+            <button type="button" class="hm-tab" data-range="1" aria-pressed="false">1Y</button>
+            <button type="button" class="hm-tab" data-range="3" aria-pressed="false">3Y</button>
+            <button type="button" class="hm-tab" data-range="5" aria-pressed="false">5Y</button>
+            <button type="button" class="hm-tab" data-range="all" aria-pressed="true">Since 2016</button>
+          </div>
+        </div>
+        <div class="hm-keys" data-when="zipline" hidden><span><i></i><span data-draw="zipname">—</span></span><span><i class="hm-key-ctx"></i>Harris County</span></div>
+        <div class="hm-trend dash-skeleton" id="value-trend" data-draw="trend" data-source="zillow_history"></div>
+      </div>
+
+      <div class="hm-card hm-w4" id="profile-homes">
+        <h3 class="hm-h3">Homes and rent <span class="hm-src">Zillow, <span data-draw="sum" data-source="zillow" data-where="zip=Harris County" data-field="zhvi_month" data-fmt="month">—</span></span></h3>
+        <div class="hm-stats">
+          <div class="hm-stat-head" data-when="zip" hidden><span></span><span>This ZIP</span><span>County</span></div>
+          <div class="hm-stat"><span class="hm-lab">Typical home value</span><b class="hm-v dash-skeleton" data-draw="val" data-m="zhvi">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="zhvi" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Change over 1 year</span><b class="hm-v dash-skeleton" data-draw="val" data-m="zhvi_yoy_pct">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="zhvi_yoy_pct" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Change over 5 years</span><b class="hm-v dash-skeleton" data-draw="val" data-m="zhvi_5y_pct">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="zhvi_5y_pct" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Typical monthly rent</span><b class="hm-v dash-skeleton" data-draw="val" data-m="zori">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="zori" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Home value ÷ income</span><b class="hm-v dash-skeleton" data-draw="val" data-m="value_to_income">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="value_to_income" data-scope="county">—</span></div>
+        </div>
+      </div>
+
+      <div class="hm-card hm-w6" id="profile-income">
+        <h3 class="hm-h3">Household income <span class="hm-src">Census, <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span></span></h3>
+        <div class="hm-hero"><span class="hm-lab">Median household income</span><div class="hm-hero-row"><b class="hm-big dash-skeleton" data-draw="val" data-m="median_income">—</b></div><span class="hm-vs hm-cmp">Harris County <span data-draw="val" data-m="median_income" data-scope="county">—</span></span></div>
+        <div class="hm-sec">
+          <h4 class="hm-sr" id="income-ranges-title">Households by income range</h4>
+          <div class="hm-bars" id="income-ranges" data-source="zips">
+          <div class="hm-bar-row"><span class="hm-lab">Under $25K</span><span class="hm-track" data-draw="incbar" data-m="pct_lt25k"></span><span class="hm-num" data-draw="val" data-m="pct_lt25k">—</span></div>
+          <div class="hm-bar-row"><span class="hm-lab">$25K to $50K</span><span class="hm-track" data-draw="incbar" data-m="pct_25_50k"></span><span class="hm-num" data-draw="val" data-m="pct_25_50k">—</span></div>
+          <div class="hm-bar-row"><span class="hm-lab">$50K to $75K</span><span class="hm-track" data-draw="incbar" data-m="pct_50_75k"></span><span class="hm-num" data-draw="val" data-m="pct_50_75k">—</span></div>
+          <div class="hm-bar-row"><span class="hm-lab">$75K to $100K</span><span class="hm-track" data-draw="incbar" data-m="pct_75_100k"></span><span class="hm-num" data-draw="val" data-m="pct_75_100k">—</span></div>
+          <div class="hm-bar-row"><span class="hm-lab">$100K to $150K</span><span class="hm-track" data-draw="incbar" data-m="pct_100_150k"></span><span class="hm-num" data-draw="val" data-m="pct_100_150k">—</span></div>
+          <div class="hm-bar-row"><span class="hm-lab">$150K to $200K</span><span class="hm-track" data-draw="incbar" data-m="pct_150_200k"></span><span class="hm-num" data-draw="val" data-m="pct_150_200k">—</span></div>
+          <div class="hm-bar-row"><span class="hm-lab">$200K or more</span><span class="hm-track" data-draw="incbar" data-m="pct_200k_plus"></span><span class="hm-num" data-draw="val" data-m="pct_200k_plus">—</span></div>
+          </div>
+          <p class="hm-note" data-when="zip" hidden>The tick on each bar marks the county's share.</p>
+        </div>
+        <div class="hm-stats">
+          <div class="hm-stat-head" data-when="zip" hidden><span></span><span>This ZIP</span><span>County</span></div>
+          <div class="hm-stat"><span class="hm-lab">Margin of error (±)</span><b class="hm-v dash-skeleton" data-draw="val" data-m="median_income_moe">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="median_income_moe" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Households</span><b class="hm-v dash-skeleton" data-draw="val" data-m="households">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="households" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Residents</span><b class="hm-v dash-skeleton" data-draw="val" data-m="population">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="population" data-scope="county">—</span></div>
+        </div>
+      </div>
+
+      <div class="hm-card hm-w6 hm-occ-wrap" id="profile-jobs">
+        <h3 class="hm-h3">What residents do for work <span class="hm-src">Census, <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span></span></h3>
+        <div class="hm-occ-head"><span>Occupation group</span><span>Share of workers</span><span>County pay</span></div>
+        <ol class="hm-occ dash-skeleton" data-draw="occ" data-source="occupations occupation_pay"></ol>
+        <button type="button" class="hm-linkbtn" data-occ="all">Show all 24 occupation groups</button>
+        <button type="button" class="hm-linkbtn" data-occ="top" hidden>Show the largest 10 only</button>
+        <p class="hm-note" data-fail="occupation_pay" hidden>The county pay figures did not load.</p>
+        <p class="hm-note">These are the Census Bureau's occupation groups for employed residents, not job titles. County pay is the median yearly earnings of employed Harris County residents in that group.</p>
+      </div>
+
+      <div class="hm-card hm-w12" id="profile-tax">
+        <h3 class="hm-h3">Property tax on single-family homes <span class="hm-src">Appraisal roll, <span data-draw="sum" data-source="hcad" data-where="zip=Harris County" data-field="tax_year">—</span></span></h3>
+        <div class="hm-hero"><span class="hm-lab">Median tax bill (estimate)</span><div class="hm-hero-row"><b class="hm-big dash-skeleton" data-draw="val" data-m="median_tax_bill_est">—</b></div><span class="hm-vs hm-cmp">Harris County <span data-draw="val" data-m="median_tax_bill_est" data-scope="county">—</span></span></div>
+        <div class="hm-stats hm-stats-2">
+          <div class="hm-stat-head" data-when="zip" hidden><span></span><span>This ZIP</span><span>County</span></div>
+          <div class="hm-stat-head hm-second" data-when="zip" hidden><span></span><span>This ZIP</span><span>County</span></div>
+          <div class="hm-stat"><span class="hm-lab">Effective tax rate</span><b class="hm-v dash-skeleton" data-draw="val" data-m="effective_tax_rate_pct">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="effective_tax_rate_pct" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Tax bill ÷ income</span><b class="hm-v dash-skeleton" data-draw="val" data-m="tax_pct_of_income">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="tax_pct_of_income" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Median market value</span><b class="hm-v dash-skeleton" data-draw="val" data-m="median_market_value">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="median_market_value" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">With a homestead exemption</span><b class="hm-v dash-skeleton" data-draw="val" data-m="homestead_pct">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="homestead_pct" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Homes on the roll</span><b class="hm-v dash-skeleton" data-draw="val" data-m="homes">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="homes" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Median home size</span><b class="hm-v dash-skeleton" data-draw="val" data-m="median_living_area_sqft">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="median_living_area_sqft" data-scope="county">—</span></div>
+          <div class="hm-stat"><span class="hm-lab">Median year built</span><b class="hm-v dash-skeleton" data-draw="val" data-m="median_year_built">—</b><span class="hm-c hm-cmp" data-draw="val" data-m="median_year_built" data-scope="county">—</span></div>
+        </div>
+        <p class="hm-note" data-when="border" hidden>Only part of this ZIP code lies inside Harris County. Its tax figures cover the homes on Harris County's roll alone, while its Census and Zillow figures cover the whole ZIP code.</p>
+        <p class="hm-note" data-when="noroll" hidden>Fewer than 30 single-family homes in this ZIP code are on Harris County's appraisal roll, so it has no tax figures.</p>
+        <p class="hm-note" data-when="border-noroll" hidden>Only part of this ZIP code lies inside Harris County, and fewer than 30 of its single-family homes are on the county's roll, so it has no tax figures. Its Census and Zillow figures cover the whole ZIP code.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="hm-band" id="compare">
+    <div class="hm-headline">
+      <h2 class="hm-h2" id="compare-title">Compare places and taxes</h2>
+    </div>
+    <div class="hm-tiles">
+      <div class="hm-card hm-w6 hm-scattercard" id="income-vs-value" data-embeddable data-source="zips census zillow summary">
+        <div class="hm-sec">
+          <h3 class="hm-h3" id="scatter-title">Income against home value, one dot per ZIP code</h3>
+          <p class="hm-note">Across <b data-draw="sum" data-source="summary" data-field="income_value_n" data-row="0" data-fmt="int">—</b> ZIP codes the two move together with a correlation of <b data-draw="sum" data-source="summary" data-field="income_value_r" data-row="0" data-fmt="r">—</b>, where 1 would be a perfect straight line. Select a dot to open that ZIP code.</p>
+        </div>
+        <div class="hm-sec">
+          <div class="hm-axis-title">Typical home value, Zillow</div>
+          <div class="hm-scatter dash-skeleton" data-draw="scatter"></div>
+          <div class="hm-axis-title hm-axis-x">Median household income, Census</div>
+        </div>
+      </div>
+      <div class="hm-card hm-w6 hm-taxcard" id="tax-rates" data-embeddable>
+        <div class="hm-sec">
+          <h3 class="hm-h3" id="tax-rates-title">Who taxes Harris County homes</h3>
+          <p class="hm-note">The 20 taxing units that reach the most single-family homes, with the rates in the appraisal district's file for tax year <span data-draw="sum" data-source="hcad" data-where="zip=Harris County" data-field="tax_year">—</span> and for the year before. A home's bill adds up its units' rates, each applied to the value that unit taxes after exemptions. The last column is each unit's part of the estimated bills on these homes, not its whole levy.</p>
+        </div>
+      <div class="hm-tablewrap">
+          <table class="hm-table" data-source="tax_rates" data-row-key="tax_district">
+            <thead>
+              <tr>
+                <th data-field="name">Taxing unit</th>
+                <th class="hm-num" data-field="rate_per_100" data-fmt="rate">Rate per $100</th>
+                <th class="hm-num" data-field="prior_rate_per_100" data-fmt="rate">Year before</th>
+                <th class="hm-num" data-field="homes_taxed" data-fmt="int">Homes in the unit</th>
+                <th class="hm-num" data-field="levy_est" data-fmt="usdK">Estimated tax on these homes</th>
+              </tr>
+            </thead>
+            <tbody data-draw="taxrows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hm-band" id="zip-table" data-embeddable>
+    <div class="hm-tabletools">
+      <div>
+        <h2 class="hm-h2" id="zip-table-title">Every ZIP code</h2>
+        <p class="hm-note">Select a column heading to sort, or a ZIP code to open it. Home value is Zillow's index for all home types; the two tax columns are estimates for single-family homes on the appraisal roll, so where condos are common a row's tax bill can look large beside its home value.</p>
+      </div>
+      <div class="hm-findbox">
+        <input type="search" id="hm-find" class="hm-search" placeholder="Find a ZIP, area or job group" aria-label="Find a ZIP code, area or job group" autocomplete="off">
+        <p class="hm-note" role="status" data-draw="found" data-source="zips">—</p>
+      </div>
+    </div>
+    <div class="hm-tablewrap">
+      <table class="hm-table" data-source="zips" data-row-key="zip">
+        <thead>
+          <tr>
+            <th data-field="zip" aria-sort="none"><button type="button" class="hm-sort" data-sort="zip">ZIP</button></th>
+            <th data-field="city" aria-sort="none"><button type="button" class="hm-sort" data-sort="city">Area</button></th>
+            <th class="hm-num" data-field="median_income" data-fmt="usdK" aria-sort="descending"><button type="button" class="hm-sort" data-sort="median_income">Median income</button></th>
+            <th class="hm-num" data-field="pct_200k_plus" data-fmt="pct" aria-sort="none"><button type="button" class="hm-sort" data-sort="pct_200k_plus">Earning $200K+</button></th>
+            <th data-field="top_occupation" aria-sort="none"><button type="button" class="hm-sort" data-sort="top_occupation">Top job group</button></th>
+            <th class="hm-num" data-field="zhvi" data-fmt="usdK" aria-sort="none"><button type="button" class="hm-sort" data-sort="zhvi">Zillow home value</button></th>
+            <th class="hm-num" data-fmt="spark">Since 2016</th>
+            <th class="hm-num" data-field="zhvi_yoy_pct" data-fmt="spct" aria-sort="none"><button type="button" class="hm-sort" data-sort="zhvi_yoy_pct">1-year change</button></th>
+            <th class="hm-num" data-field="median_tax_bill_est" data-fmt="usd0" aria-sort="none"><button type="button" class="hm-sort" data-sort="median_tax_bill_est">Est. median tax bill</button></th>
+            <th class="hm-num" data-field="effective_tax_rate_pct" data-fmt="pct2" aria-sort="none"><button type="button" class="hm-sort" data-sort="effective_tax_rate_pct">Effective tax rate</button></th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hm-band" id="about">
+    <div class="hm-headline">
+      <h2 class="hm-h2" id="about-title">How to read these numbers</h2>
+    </div>
+    <div class="hm-faqs">
+    <details class="hm-faq" id="note-areas"><summary>Areas</summary><p>The map shapes and the Census figures are for ZIP Code Tabulation Areas, the Census Bureau's close match to postal ZIP codes. Zillow and the appraisal roll go by the postal ZIP code of each home's address. The Census and Zillow figures count a ZIP code that crosses the county line whole, so the ZIP figures do not add up to the county's. The tax figures count only the homes on Harris County's appraisal roll, so for a ZIP code that lies mostly in a neighboring county, such as 77494 in Katy, they describe its Harris County part alone. Every Harris County figure comes from the county's own line in its source.</p></details>
+    <details class="hm-faq" id="note-income"><summary>Income</summary><p>Household income is the Census Bureau's American Community Survey estimate for <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span>, in <span data-draw="sum" data-source="releases" data-where="source=census" data-field="last_year">—</span> dollars. It comes from a survey, so each median carries a margin of error (the range the true figure falls in nine times out of ten). In a small ZIP code that range is wide, so read its median as a rough guide.</p></details>
+    <details class="hm-faq" id="note-jobs"><summary>Jobs</summary><p>The job figures count employed residents aged 16 and over in the Census Bureau's 24 occupation groups. They are broad groups, not job titles, and they describe where workers live, not where they work. County pay is the median yearly earnings of all employed Harris County residents in a group, part-time workers included. It is not the pay of the people in any one ZIP code.</p></details>
+    <details class="hm-faq" id="note-zillow"><summary>Home values and rent</summary><p>The typical home value is Zillow's Home Value Index: the value of a home in the middle third of the local price range, all home types together, smoothed and adjusted for the season. Typical rent is Zillow's Observed Rent Index, based on asking rents. Both are Zillow's published research figures for the whole ZIP code, not sale prices, listings or appraisals, and Zillow revises them each month.</p></details>
+    <details class="hm-faq" id="note-tax"><summary>Property tax</summary><p>The tax figures are worked out from the Harris Central Appraisal District's public roll, the same roll the Harris County Tax Office bills from. They cover single-family houses only, not condos, mobile homes or apartments. For each house, the bill is estimated by taking the value each taxing unit taxes after exemptions and multiplying it by that unit's rate in the appraisal district's file. The page keeps only each ZIP code's median, counts and totals. The effective tax rate is the estimated tax divided by market value. Tax bill ÷ income sets the median single-family bill against the median income of all households in the ZIP code, renters included, so it runs high where few households own a house. ZIP codes with fewer than 30 single-family homes on Harris County's roll show no tax figures.</p></details>
+    <details class="hm-faq" id="note-tax-gaps"><summary>Where a tax estimate can be off</summary><p>A real bill can differ from the estimate. The amounts here were worked out on the 2026 roll as it stood in December 2026. The estimate ignores the tax ceilings that freeze some bills for owners who are 65 or older or disabled, so it can run high for them. It leaves out special assessments, penalties and discounts, and the management-district assessments that the appraisal district files apart from taxes. State law generally keeps those assessments off single-family houses, but the Midtown district, and probably the Downtown one, does charge them, which makes the median bill about 5% too low in 77002 and 1% too low in 77004. The East End district says it charges townhomes without a homestead exemption, which these files cannot measure. If the other districts' assessments fell on houses too, the total estimated tax would be 7 to 12% higher in 77004, 77011, 77012, 77023, 77061, 77085 and 77087, and 4 to 7% higher in 77003, 77021, 77036, 77043, 77045, 77080 and 77088. Three utility districts are counted at zero because the roll carried no rate for them yet. If they still tax at last year's rates, the median bill is about 10% too low in 77069 and 5% too low in 77090. For Aldine ISD the Harris County Tax Office lists a different rate (1.056869, against 1.0144 in the appraisal district's file), which would move the total estimated tax by under 2% in 77032, 77039 and 77060. About 5% of the estimated tax county-wide comes from small districts whose rate is the same as the year before and may not have been updated yet. County-wide, fewer than 1 house in 100 has no estimate, mostly because its values were not yet certified. In 77477, 77484, 77489 and 77494, on the county line, it is 4 to 8 houses in 100.</p></details>
+    <details class="hm-faq" id="note-missing"><summary>Missing figures</summary><p>A dash, or a hatched area on the map, means the source publishes no figure there or, for the tax figures, that fewer than 30 single-family homes are on Harris County's roll. Zillow has no home value or rent index for a few small ZIP codes, and the Census Bureau gives no median income where a ZIP code has too few households, or none.</p></details>
+    <details class="hm-faq" id="note-left-out"><summary>Left out on purpose</summary><p>This page does not name homeowners, look up anyone's employer, job title or LinkedIn profile, estimate any one person's income, or show a single property. Matching names on a tax roll to online profiles puts private people's details beside their home address and often picks the wrong person, so jobs and incomes appear only as statistics for an area. The Zillow and LinkedIn links open those sites' own search pages for a ZIP code. Nothing is copied from them.</p></details>
+    <details class="hm-faq" id="note-sources"><summary>Sources</summary><p>U.S. Census Bureau, American Community Survey <span data-draw="sum" data-source="releases" data-where="source=census" data-field="years">—</span> and TIGER map files; Zillow Research; Harris Central Appraisal District public data. Each file the page loads carries the script that prepared it.</p></details>
+    </div>
+  </section>
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="map.js"></script>
+<script src="panels.js"></script>
+<script src="update.js"></script>

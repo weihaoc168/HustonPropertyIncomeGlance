@@ -1,0 +1,19 @@
+{
+ "zillow": {
+  "version": "125394285|fadbfec39314c7830239d1016f6a733f-12 13660196|1b11137b8de2403b213e1fdc1a1608bb-2 10229807|c55c8d95b88dd2b7ab129a8615c2ccf5 1985224|c5b55338ccde8c8467ea519c3a86a344",
+  "published": "2026-12-16",
+  "downloaded": "2026-12-26"
+ },
+ "census": {
+  "version": "acs2024_5yr",
+  "first": 2020,
+  "last": 2024,
+  "downloaded": "2026-12-26"
+ },
+ "hcad": {
+  "version": "212633172|b4bc2368d190dd1:0 114435331|9c9b6693d190dd1:0 173650|ead69299d190dd1:0",
+  "tax_year": 2026,
+  "published": "2026-12-20",
+  "downloaded": "2026-12-26"
+ }
+}

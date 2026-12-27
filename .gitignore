@@ -1,0 +1,16 @@
+# Made by a refresh on your computer
+data/refresh_result.json
+data/.refresh.lock
+*.new
+
+# Raw appraisal downloads hold owner names and never belong here
+*.zip
+raw/
+
+# Tools for the author's own hosted copy
+publish/
+update_task.md
+
+__pycache__/
+*.pyc
+.venv/

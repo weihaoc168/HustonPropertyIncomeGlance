@@ -1,0 +1,25 @@
+occ_code,occupation,major_group,workers,share_pct,median_earnings
+management,Management,"Management, business, science and arts",243971,10.4,86482
+business_finance,Business and financial operations,"Management, business, science and arts",149678,6.4,80992
+computer_math,Computer and mathematical,"Management, business, science and arts",72870,3.1,93953
+architecture_engineering,Architecture and engineering,"Management, business, science and arts",66565,2.8,108877
+science,"Life, physical and social science","Management, business, science and arts",27769,1.2,81335
+community_social,Community and social service,"Management, business, science and arts",29983,1.3,50651
+legal,Legal,"Management, business, science and arts",32676,1.4,111703
+education,Educational instruction and library,"Management, business, science and arts",137923,5.9,59877
+arts_media,"Arts, design, entertainment, sports and media","Management, business, science and arts",37748,1.6,47148
+health_practitioners,Health practitioners,"Management, business, science and arts",86535,3.7,88647
+health_technicians,Health technologists and technicians,"Management, business, science and arts",36854,1.6,48934
+healthcare_support,Healthcare support,Service,61698,2.6,27279
+protective_service,Protective service,Service,47404,2.0,45902
+food_service,Food preparation and serving,Service,126089,5.4,20518
+cleaning_maintenance,Building and grounds cleaning and maintenance,Service,96458,4.1,23336
+personal_care,Personal care and service,Service,54938,2.3,23182
+sales,Sales and related,Sales and office,223046,9.5,36158
+office_admin,Office and administrative support,Sales and office,242145,10.3,38918
+farming,"Farming, fishing and forestry","Natural resources, construction and maintenance",3083,0.1,30401
+construction,Construction and extraction,"Natural resources, construction and maintenance",169286,7.2,37096
+installation_repair,"Installation, maintenance and repair","Natural resources, construction and maintenance",78262,3.3,46877
+production,Production,"Production, transportation and material moving",115541,4.9,42618
+transportation,Transportation,"Production, transportation and material moving",104607,4.5,46001
+material_moving,Material moving,"Production, transportation and material moving",98067,4.2,29325
